@@ -1,0 +1,168 @@
+import { createContext, useContext, useState, ReactNode } from "react";
+
+export type Lang = "en" | "or";
+
+type Dict = Record<string, { en: string; or: string }>;
+
+export const dict: Dict = {
+  helpline: { en: "Helpline: 1800-345-6770", or: "ସହାୟତା: ୧୮୦୦-୩୪୫-୬୭୭୦" },
+  skip: { en: "Skip to main content", or: "ମୁଖ୍ୟ ବିଷୟକୁ ଯାଆନ୍ତୁ" },
+  navHome: { en: "Home", or: "ମୂଳପୃଷ୍ଠା" },
+  navAbout: { en: "About NAC", or: "ଏନ୍.ଏ.ସି ବିଷୟରେ" },
+  navDept: { en: "Departments", or: "ବିଭାଗ" },
+  navServices: { en: "Citizen Services", or: "ନାଗରିକ ସେବା" },
+  navTenders: { en: "Tenders", or: "ଟେଣ୍ଡର" },
+  navNews: { en: "News & Notices", or: "ଖବର ଓ ବିଜ୍ଞପ୍ତି" },
+  navContact: { en: "Contact", or: "ଯୋଗାଯୋଗ" },
+  search: { en: "Search the portal…", or: "ପୋର୍ଟାଲ ଖୋଜନ୍ତୁ…" },
+  orgName: { en: "Balliguda Notified Area Council", or: "ବାଲିଗୁଡ଼ା ବିଜ୍ଞାପିତ ଅଞ୍ଚଳ ପରିଷଦ" },
+  orgSub: { en: "Government of Odisha · Gateway to Kandhamal Hills", or: "ଓଡ଼ିଶା ସରକାର · କନ୍ଧମାଳ ପାହାଡ଼ର ପ୍ରବେଶଦ୍ୱାର" },
+  welcome: { en: "Welcome to Balliguda", or: "ବାଲିଗୁଡ଼ାକୁ ସ୍ୱାଗତ" },
+  heroTitle1: { en: "Building a Smarter,", or: "ଏକ ସ୍ମାର୍ଟ," },
+  heroTitle2: { en: "Greener & Connected", or: "ସବୁଜ ଓ ସଂଯୁକ୍ତ" },
+  heroTitle3: { en: "Balliguda", or: "ବାଲିଗୁଡ଼ା" },
+  heroDesc: {
+    en: "Your one-stop digital portal for civic services, governance and grievances in the cool hills of Kandhamal — the heart of tribal Odisha.",
+    or: "କନ୍ଧମାଳର ଶୀତଳ ପାହାଡ଼ରେ ନାଗରିକ ସେବା, ଶାସନ ଓ ଅଭିଯୋଗ ପାଇଁ ଆପଣଙ୍କର ଏକମାତ୍ର ଡିଜିଟାଲ ପୋର୍ଟାଲ — ଆଦିବାସୀ ଓଡ଼ିଶାର ହୃଦୟ।",
+  },
+  payTax: { en: "Pay Property Tax", or: "ସମ୍ପତ୍ତି କର ଦିଅନ୍ତୁ" },
+  fileGrievance: { en: "File a Grievance", or: "ଅଭିଯୋଗ ଦାଖଲ କରନ୍ତୁ" },
+  announcements: { en: "Announcements", or: "ବିଜ୍ଞପ୍ତି" },
+  ourLeadership: { en: "Our Leadership", or: "ଆମ ନେତୃତ୍ୱ" },
+  guiding: { en: "Guiding Balliguda Forward", or: "ବାଲିଗୁଡ଼ାକୁ ଆଗକୁ ନେଉଛି" },
+  guidingDesc: {
+    en: "Under the visionary leadership of the Government of Odisha and the dedicated administration of Balliguda NAC.",
+    or: "ଓଡ଼ିଶା ସରକାର ଓ ବାଲିଗୁଡ଼ା ଏନ୍.ଏ.ସି ର ଦୃଷ୍ଟିସମ୍ପନ୍ନ ନେତୃତ୍ୱରେ।",
+  },
+  citizenServices: { en: "Citizen Services", or: "ନାଗରିକ ସେବା" },
+  quickServices: { en: "Quick Citizen Services", or: "ଶୀଘ୍ର ନାଗରିକ ସେବା" },
+  quickServicesDesc: { en: "Apply, pay and track — all online, anytime.", or: "ଆବେଦନ, ଦେୟ ଓ ଅନୁଗମନ — ସବୁ ଅନଲାଇନ, ଯେକୌଣସି ସମୟରେ।" },
+  applyNow: { en: "Apply now", or: "ଆବେଦନ କରନ୍ତୁ" },
+  viewAll: { en: "View all services", or: "ସବୁ ସେବା ଦେଖନ୍ତୁ" },
+  ataGlance: { en: "at a Glance", or: "ଏକ ନଜରରେ" },
+  population: { en: "Population", or: "ଜନସଂଖ୍ୟା" },
+  wards: { en: "Wards", or: "ୱାର୍ଡ" },
+  area: { en: "Area (sq. km)", or: "କ୍ଷେତ୍ରଫଳ (ବର୍ଗ କିମି)" },
+  households: { en: "Households", or: "ପରିବାର" },
+  leadership: { en: "Leadership", or: "ନେତୃତ୍ୱ" },
+  fromChair: { en: "From the Chairperson's Desk", or: "ଅଧ୍ୟକ୍ଷଙ୍କ ଡେସ୍କରୁ" },
+  learnMore: { en: "Learn more", or: "ଅଧିକ ଜାଣନ୍ତୁ" },
+  updates: { en: "Updates", or: "ଅଦ୍ୟତନ" },
+  latestNews: { en: "Latest News & Notices", or: "ସଦ୍ୟତମ ଖବର ଓ ବିଜ୍ଞପ୍ତି" },
+  viewAllNotices: { en: "View all notices", or: "ସବୁ ବିଜ୍ଞପ୍ତି ଦେଖନ୍ତୁ" },
+  helpUs: { en: "Help us make civic services", or: "ଆମକୁ ନାଗରିକ ସେବାକୁ" },
+  evenSimpler: { en: "even simpler", or: "ଆହୁରି ସରଳ କରିବାରେ ସାହାଯ୍ୟ କରନ୍ତୁ" },
+  feedbackDesc: { en: "Your feedback and grievances help us improve every ward of Balliguda.", or: "ଆପଣଙ୍କ ମତାମତ ଓ ଅଭିଯୋଗ ବାଲିଗୁଡ଼ାର ପ୍ରତ୍ୟେକ ୱାର୍ଡକୁ ଉନ୍ନତ କରିବାରେ ସାହାଯ୍ୟ କରେ।" },
+  submitFeedback: { en: "Submit feedback", or: "ମତାମତ ଦାଖଲ କରନ୍ତୁ" },
+  contactUs: { en: "Contact us", or: "ଯୋଗାଯୋଗ କରନ୍ତୁ" },
+  fieldOps: { en: "Field Operations", or: "କ୍ଷେତ୍ର କାର୍ଯ୍ୟ" },
+  wardOps: { en: "Ward Sanitation in Action", or: "ୱାର୍ଡ ସ୍ୱଚ୍ଛତା କାର୍ଯ୍ୟରେ" },
+  wardOpsDesc: {
+    en: "Real photos from across Balliguda's 13 wards — our sanitation fleet and citizens working together every day for a cleaner town.",
+    or: "ବାଲିଗୁଡ଼ାର ୧୩ଟି ୱାର୍ଡରୁ ପ୍ରକୃତ ଫଟୋ — ଆମ ସଫେଇ ବାହିନୀ ଏବଂ ନାଗରିକ ସ୍ୱଚ୍ଛ ସହର ପାଇଁ ପ୍ରତିଦିନ ଏକାଠି କାମ କରୁଛନ୍ତି।",
+  },
+  drainExcavator: { en: "Drain de-silting drive — Ward 4", or: "ନାଳ ସଫେଇ ଅଭିଯାନ — ୱାର୍ଡ ୪" },
+  drainExcavatorDesc: { en: "Mechanised excavator clearing roadside drains before monsoon.", or: "ବର୍ଷା ପୂର୍ବରୁ ଯାନ୍ତ୍ରିକ ଖନକ ସାହାଯ୍ୟରେ ରାସ୍ତା ପାର୍ଶ୍ୱ ନାଳ ସଫା କରାଯାଉଛି।" },
+  doorPickup: { en: "Door-to-door collection", or: "ଘର-ଘର ଆବର୍ଜନା ସଂଗ୍ରହ" },
+  doorPickupDesc: { en: "Daily morning pickup vehicle on rounds across the main bazaar wards.", or: "ମୁଖ୍ୟ ବଜାର ୱାର୍ଡରେ ଦୈନିକ ସକାଳର ସଂଗ୍ରହ ଯାନ ବୁଲୁଛି।" },
+  citizenSorting: { en: "Citizens segregating waste", or: "ନାଗରିକମାନେ ଆବର୍ଜନା ପୃଥକ କରୁଛନ୍ତି" },
+  citizenSortingDesc: { en: "Wet & dry waste sorted at source — community-led Swachh Balliguda mission.", or: "ସ୍ରୋତରେ ଆର୍ଦ୍ର ଓ ଶୁଖିଲା ଆବର୍ଜନା ପୃଥକ — ସମୁଦାୟ-ଆଧାରିତ ସ୍ୱଚ୍ଛ ବାଲିଗୁଡ଼ା ମିଶନ।" },
+  vehicles: { en: "Vehicles", or: "ଯାନ" },
+  staff: { en: "Sanitation Staff", or: "ସଫେଇ କର୍ମଚାରୀ" },
+  daily: { en: "Daily Pickups", or: "ଦୈନିକ ସଂଗ୍ରହ" },
+  coverage: { en: "Ward Coverage", or: "ୱାର୍ଡ କଭରେଜ" },
+  quickLinks: { en: "Quick Links", or: "ଶୀଘ୍ର ଲିଙ୍କ" },
+  contact: { en: "Contact", or: "ଯୋଗାଯୋଗ" },
+  rights: { en: "All rights reserved.", or: "ସମସ୍ତ ଅଧିକାର ସଂରକ୍ଷିତ।" },
+  designedFor: { en: "Designed for the citizens of Kandhamal.", or: "କନ୍ଧମାଳର ନାଗରିକଙ୍କ ପାଇଁ ଡିଜାଇନ୍।" },
+  aboutEyebrow: { en: "About the Council", or: "ପରିଷଦ ବିଷୟରେ" },
+  aboutTitle: { en: "About Balliguda NAC", or: "ବାଲିଗୁଡ଼ା ଏନ୍.ଏ.ସି ବିଷୟରେ" },
+  aboutDesc: { en: "Established to serve the people of the Kandhamal hills with transparent, citizen-first governance.", or: "କନ୍ଧମାଳ ପାହାଡ଼ର ଲୋକଙ୍କୁ ସ୍ୱଚ୍ଛ, ନାଗରିକ-କେନ୍ଦ୍ରିତ ଶାସନ ସହ ସେବା ଯୋଗାଇବା ପାଇଁ ସ୍ଥାପିତ।" },
+  aboutOurStory: { en: "Our Story", or: "ଆମ କାହାଣୀ" },
+  aboutStoryP1: {
+    en: "Balliguda Notified Area Council was constituted under the Odisha Municipal Act to administer the rapidly growing town nestled in the Eastern Ghats. From its modest beginnings as a tribal trading hub, Balliguda has evolved into a vibrant administrative centre of Kandhamal district.",
+    or: "ଓଡ଼ିଶା ମ୍ୟୁନିସିପାଲ ଆଇନ ଅନୁଯାୟୀ ବାଲିଗୁଡ଼ା ବିଜ୍ଞାପିତ ଅଞ୍ଚଳ ପରିଷଦ ଗଠିତ ହୋଇ ପୂର୍ବ ଘାଟରେ ଅବସ୍ଥିତ ଦ୍ରୁତ ଗତିରେ ବଢୁଥିବା ଏହି ସହରର ପ୍ରଶାସନ କରୁଛି। ଆଦିବାସୀ ବାଣିଜ୍ୟ କେନ୍ଦ୍ର ଭାବେ ଆରମ୍ଭ ହୋଇ ଆଜି ବାଲିଗୁଡ଼ା କନ୍ଧମାଳ ଜିଲ୍ଲାର ଏକ ଜୀବନ୍ତ ପ୍ରଶାସନିକ କେନ୍ଦ୍ର ହୋଇଛି।",
+  },
+  aboutStoryP2: {
+    en: "Today the NAC manages 13 wards spanning approximately 12.4 sq. km, serving over 28,000 citizens with sanitation, water, roads, street lighting, building approvals, public health and grievance redressal services.",
+    or: "ଆଜି ଏନ୍.ଏ.ସି ୧୨.୪ ବର୍ଗ କିମି ଅଞ୍ଚଳର ୧୩ ୱାର୍ଡ ପରିଚାଳନା କରୁଛି, ୨୮,୦୦୦+ ନାଗରିକଙ୍କୁ ସ୍ୱଚ୍ଛତା, ପାଣି, ରାସ୍ତା, ଷ୍ଟ୍ରିଟ ଲାଇଟ୍, ନକ୍ସା ଅନୁମୋଦନ, ଜନସ୍ୱାସ୍ଥ୍ୟ ଓ ଅଭିଯୋଗ ସମାଧାନ ସେବା ଯୋଗାଇଦେଉଛି।",
+  },
+  visionLabel: { en: "Vision", or: "ଦୃଷ୍ଟି" },
+  missionLabel: { en: "Mission", or: "ଲକ୍ଷ୍ୟ" },
+  valuesLabel: { en: "Core Values", or: "ମୌଳିକ ମୂଲ୍ୟ" },
+  visionText: { en: "A clean, green, connected and inclusive Balliguda — a model hill town of southern Odisha.", or: "ଏକ ସ୍ୱଚ୍ଛ, ସବୁଜ, ସଂଯୁକ୍ତ ଓ ସମାବେଶୀ ବାଲିଗୁଡ଼ା — ଦକ୍ଷିଣ ଓଡ଼ିଶାର ଏକ ଆଦର୍ଶ ପାହାଡ଼ୀ ସହର।" },
+  missionText: { en: "Deliver responsive civic services that respect tribal heritage and protect the natural environment of Kandhamal.", or: "ଆଦିବାସୀ ସଂସ୍କୃତିକୁ ସମ୍ମାନ ଓ କନ୍ଧମାଳର ପ୍ରାକୃତିକ ପରିବେଶକୁ ସୁରକ୍ଷିତ ରଖି ଦାୟିତ୍ୱପୂର୍ଣ୍ଣ ନାଗରିକ ସେବା ପ୍ରଦାନ କରିବା।" },
+  valuesText: { en: "Transparency · Inclusion · Sustainability · Service before self.", or: "ସ୍ୱଚ୍ଛତା · ସମାବେଶ · ସ୍ଥାୟିତ୍ୱ · ସ୍ୱାର୍ଥ ଆଗରୁ ସେବା।" },
+  deptEyebrow: { en: "Administration", or: "ପ୍ରଶାସନ" },
+  deptTitle: { en: "Departments", or: "ବିଭାଗ" },
+  deptDesc: { en: "Specialised teams that keep Balliguda running smoothly every day.", or: "ବାଲିଗୁଡ଼ାକୁ ପ୍ରତିଦିନ ସୁଗମ୍ୟ ଭାବେ ଚଳାଇବାରେ ସାହାଯ୍ୟ କରୁଥିବା ବିଶେଷଜ୍ଞ ଦଳ।" },
+  staffCount: { en: "Staff", or: "କର୍ମଚାରୀ" },
+  tendersEyebrow: { en: "Procurement", or: "କ୍ରୟ" },
+  tendersTitle: { en: "Active Tenders", or: "ସକ୍ରିୟ ଟେଣ୍ଡର" },
+  tendersDesc: { en: "Open tenders, RFPs and EOIs floated by Balliguda NAC. All processes follow GeM and OMC guidelines.", or: "ବାଲିଗୁଡ଼ା ଏନ୍.ଏ.ସି ଦ୍ୱାରା ଜାରି ଖୋଲା ଟେଣ୍ଡର, ଆର୍.ଏଫ୍.ପି ଓ ଇ.ଓ.ଆଇ। ସମସ୍ତ ପ୍ରକ୍ରିୟା GeM ଓ OMC ନିର୍ଦ୍ଦେଶାବଳୀ ଅନୁସରଣ କରେ।" },
+  closingOn: { en: "Closing on", or: "ଶେଷ ତାରିଖ" },
+  estValue: { en: "Estimated value", or: "ଅନୁମାନିତ ମୂଲ୍ୟ" },
+  downloadDoc: { en: "Download document", or: "ଡକ୍ୟୁମେଣ୍ଟ ଡାଉନଲୋଡ୍" },
+  newsEyebrow: { en: "Announcements", or: "ବିଜ୍ଞପ୍ତି" },
+  newsTitle: { en: "News & Notices", or: "ଖବର ଓ ବିଜ୍ଞପ୍ତି" },
+  newsDesc: { en: "Stay updated on civic decisions, public works and announcements from Balliguda NAC.", or: "ବାଲିଗୁଡ଼ା ଏନ୍.ଏ.ସିର ନାଗରିକ ନିଷ୍ପତ୍ତି, ସରକାରୀ କାର୍ଯ୍ୟ ଓ ବିଜ୍ଞପ୍ତିରେ ଅପଡେଟ ରୁହନ୍ତୁ।" },
+  readMore: { en: "Read more", or: "ଅଧିକ ପଢ଼ନ୍ତୁ" },
+  contactEyebrow: { en: "Get in touch", or: "ଯୋଗାଯୋଗ କରନ୍ତୁ" },
+  contactTitle: { en: "Contact Balliguda NAC", or: "ବାଲିଗୁଡ଼ା ଏନ୍.ଏ.ସି ଯୋଗାଯୋଗ" },
+  contactDesc: { en: "Reach the right office faster. We respond to all queries within 3 working days.", or: "ସଠିକ୍ କାର୍ଯ୍ୟାଳୟ ସହ ଶୀଘ୍ର ଯୋଗାଯୋଗ କରନ୍ତୁ। ସମସ୍ତ ପ୍ରଶ୍ନର ଉତ୍ତର ୩ କାର୍ଯ୍ୟଦିବସ ମଧ୍ୟରେ।" },
+  contactName: { en: "Your name", or: "ଆପଣଙ୍କ ନାମ" },
+  contactEmail: { en: "Email address", or: "ଇମେଲ ଠିକଣା" },
+  contactSubject: { en: "Subject", or: "ବିଷୟ" },
+  contactMessage: { en: "Message", or: "ବାର୍ତ୍ତା" },
+  contactSend: { en: "Send message", or: "ବାର୍ତ୍ତା ପଠାନ୍ତୁ" },
+  officeHours: { en: "Office hours", or: "କାର୍ଯ୍ୟାଳୟ ସମୟ" },
+  officeHoursVal: { en: "Mon–Sat · 10:00 AM – 5:00 PM", or: "ସୋମ–ଶନି · ସକାଳ ୧୦ଟା – ଅପରାହ୍ନ ୫ଟା" },
+  workforceEyebrow: { en: "Our People", or: "ଆମ ଲୋକ" },
+  workforceTitle: { en: "The Swachh Workforce of Balliguda", or: "ବାଲିଗୁଡ଼ାର ସ୍ୱଚ୍ଛ କର୍ମୀ ଦଳ" },
+  workforceDesc: {
+    en: "Behind every clean street is a dedicated team of women sanitation workers and trained officers — the heart of Swachh Balliguda.",
+    or: "ପ୍ରତ୍ୟେକ ସଫା ରାସ୍ତା ପଛରେ ରହିଛି ସମର୍ପିତ ମହିଳା ସଫେଇ କର୍ମୀ ଓ ତାଲିମପ୍ରାପ୍ତ ଅଧିକାରୀଙ୍କ ଦଳ — ସ୍ୱଚ୍ଛ ବାଲିଗୁଡ଼ାର ହୃଦୟ।",
+  },
+  swachhTeam: { en: "Swachh Sathi field team", or: "ସ୍ୱଚ୍ଛ ସାଥୀ କ୍ଷେତ୍ର ଦଳ" },
+  swachhTeamDesc: {
+    en: "Our women-led sanitation squad in uniform — frontline of door-to-door collection and IEC awareness drives across all 13 wards.",
+    or: "ଆମ ମହିଳା-ନେତୃତ୍ୱାଧୀନ ସଫେଇ ଦଳ ୟୁନିଫର୍ମରେ — ସମସ୍ତ ୧୩ ୱାର୍ଡରେ ଘର-ଘର ସଂଗ୍ରହ ଓ ସଚେତନତା ଅଭିଯାନର ଅଗ୍ରଣୀ।",
+  },
+  trainingCert: { en: "Sanitation training & certification", or: "ସ୍ୱଚ୍ଛତା ତାଲିମ ଓ ପ୍ରମାଣପତ୍ର" },
+  trainingCertDesc: {
+    en: "EO Sri Bibekananda Dalai receiving certification at the Gopabandhu Academy of Administration — capacity building for cleaner cities.",
+    or: "ଗୋପବନ୍ଧୁ ପ୍ରଶାସନ ଏକାଡେମୀରେ କାର୍ଯ୍ୟନିର୍ବାହୀ ଅଧିକାରୀ ଶ୍ରୀ ବିବେକାନନ୍ଦ ଦଳାଇ ପ୍ରମାଣପତ୍ର ଗ୍ରହଣ କରୁଛନ୍ତି — ସ୍ୱଚ୍ଛ ସହର ପାଇଁ ଦକ୍ଷତା ବୃଦ୍ଧି।",
+  },
+  // Apply form
+  applyTitle: { en: "Apply for a service", or: "ସେବା ପାଇଁ ଆବେଦନ" },
+  applyDesc: { en: "Fill in your details below. Our team will reach out within 3 working days.", or: "ତଳେ ଆପଣଙ୍କର ବିବରଣୀ ଭରନ୍ତୁ। ଆମ ଦଳ ୩ କାର୍ଯ୍ୟଦିବସ ମଧ୍ୟରେ ଯୋଗାଯୋଗ କରିବ।" },
+  applyService: { en: "Service", or: "ସେବା" },
+  applyServicePh: { en: "Select a service", or: "ସେବା ବାଛନ୍ତୁ" },
+  applyFullName: { en: "Full name", or: "ପୂରା ନାମ" },
+  applyPhone: { en: "Phone number", or: "ଫୋନ୍ ନମ୍ବର" },
+  applyEmail: { en: "Email (optional)", or: "ଇମେଲ (ଇଚ୍ଛାଧୀନ)" },
+  applyWard: { en: "Ward number", or: "ୱାର୍ଡ ନମ୍ବର" },
+  applyAddress: { en: "Address", or: "ଠିକଣା" },
+  applyDetails: { en: "Application details", or: "ଆବେଦନ ବିବରଣୀ" },
+  applyDetailsPh: { en: "Briefly describe your request, reference numbers, etc.", or: "ସଂକ୍ଷେପରେ ଆପଣଙ୍କ ଅନୁରୋଧ, ରେଫରେନ୍ସ ନମ୍ବର ଇତ୍ୟାଦି ଲେଖନ୍ତୁ।" },
+  applySubmit: { en: "Submit application", or: "ଆବେଦନ ଦାଖଲ କରନ୍ତୁ" },
+  applyCancel: { en: "Cancel", or: "ବାତିଲ୍" },
+  applySuccessTitle: { en: "Application received", or: "ଆବେଦନ ଗ୍ରହଣ ହେଲା" },
+  applySuccessDesc: { en: "Thank you. A reference number has been sent to your phone.", or: "ଧନ୍ୟବାଦ। ଆପଣଙ୍କ ଫୋନ୍‍କୁ ଏକ ରେଫରେନ୍ସ ନମ୍ବର ପଠାଗଲା।" },
+  applyAnyService: { en: "Apply for any service", or: "ଯେକୌଣସି ସେବା ପାଇଁ ଆବେଦନ" },
+};
+
+type Ctx = { lang: Lang; setLang: (l: Lang) => void; t: (k: keyof typeof dict) => string };
+const LanguageContext = createContext<Ctx | undefined>(undefined);
+
+export const LanguageProvider = ({ children }: { children: ReactNode }) => {
+  const [lang, setLang] = useState<Lang>("en");
+  const t = (k: keyof typeof dict) => dict[k]?.[lang] ?? String(k);
+  return <LanguageContext.Provider value={{ lang, setLang, t }}>{children}</LanguageContext.Provider>;
+};
+
+export const useLang = () => {
+  const ctx = useContext(LanguageContext);
+  if (!ctx) throw new Error("useLang must be used within LanguageProvider");
+  return ctx;
+};
